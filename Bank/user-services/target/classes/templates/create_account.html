@@ -1,0 +1,118 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+
+<head>
+
+    <title>Create Account</title>
+
+    <style>
+        body{
+        font-family:Arial,sans-serif;
+        display:flex;
+        justify-content:center;
+        align-items:center;
+        height:100vh;
+        margin:0;
+        background:#eef4ff;
+        color:#0b2e66;
+        }
+
+        .box{
+        background:#ffffff;
+        border:1px solid #c6d9ff;
+        padding:32px;
+        width:420px;
+        text-align:center;
+        border-radius:0;
+        }
+
+        h2{
+        margin-top:0;
+        color:#0b3d91;
+        }
+
+        label{
+        color:#0b2e66;
+        font-weight:600;
+        }
+
+        button{
+        padding:10px 22px;
+        margin-top:12px;
+        cursor:pointer;
+        border:none;
+        border-radius:0;
+        background:#0d6efd;
+        color:#ffffff;
+        font-weight:600;
+        }
+
+        a{
+        color:#0d6efd;
+        text-decoration:none;
+        font-weight:600;
+        }
+
+        a:hover{
+        text-decoration:underline;
+        }
+    </style>
+
+</head>
+
+<body>
+
+<div class="box">
+
+    <h2>Create Account</h2>
+
+    <form th:action="@{/account/create}"
+          method="post">
+
+        <label>
+
+            <input type="radio"
+                   name="accountType"
+                   value="SAVING"
+                   required>
+
+            Saving Account
+
+        </label>
+
+        <br><br>
+
+        <label>
+
+            <input type="radio"
+                   name="accountType"
+                   value="CURRENT"
+                   required>
+
+            Current Account
+
+        </label>
+
+        <br>
+
+        <button type="submit">
+
+            Create Account
+
+        </button>
+
+    </form>
+
+    <br>
+
+    <a th:href="@{/dashboard}">
+
+        Back to Dashboard
+
+    </a>
+
+</div>
+
+</body>
+
+</html>

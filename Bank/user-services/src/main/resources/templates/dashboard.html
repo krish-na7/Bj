@@ -1,0 +1,177 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+
+<head>
+
+    <title>Dashboard</title>
+
+    <style>
+        body{
+        margin:0;
+        font-family:Arial,sans-serif;
+        background:#eef4ff;
+        color:#0b2e66;
+        }
+
+        .header{
+        padding:16px 24px;
+        border-bottom:1px solid #c6d9ff;
+        text-align:right;
+        background:#ffffff;
+        }
+
+        .container{
+        display:flex;
+        min-height:90vh;
+        }
+
+        .left{
+        width:75%;
+        padding:28px;
+        }
+
+        .right{
+        width:25%;
+        border-left:1px solid #c6d9ff;
+        background:#ffffff;
+        }
+
+        .action{
+        padding:40px 24px;
+        border-bottom:1px solid #d6e4ff;
+        text-align:center;
+        }
+
+        table{
+        width:100%;
+        border-collapse:collapse;
+        background:#ffffff;
+        border:1px solid #c6d9ff;
+        border-radius:0;
+        overflow:hidden;
+        }
+
+        th{
+        border-bottom:1px solid #d6e4ff;
+        text-align:left;
+        padding:14px 12px;
+        background:#eaf2ff;
+        color:#0b3d91;
+        }
+
+        td{
+        padding:12px;
+        border-bottom:1px solid #eef4ff;
+        }
+
+        tr:last-child td{
+        border-bottom:none;
+        }
+
+        button{
+        padding:8px 16px;
+        cursor:pointer;
+        border:none;
+        border-radius:0;
+        background:#0d6efd;
+        color:#ffffff;
+        font-weight:600;
+        }
+
+    </style>
+
+</head>
+
+<body>
+
+<div class="header">
+
+    <form th:action="@{/logout}"
+          method="post">
+
+        <button type="submit">
+
+            Logout
+
+        </button>
+
+    </form>
+
+</div>
+
+<div class="container">
+
+    <div class="left">
+
+        <table>
+
+            <tr>
+
+                <th>Account Number</th>
+                <th>Current Balance</th>
+                <th>View Details</th>
+
+            </tr>
+
+            <tr th:each="acc : ${accounts}">
+
+                <td th:text="${acc.accountNumber}"></td>
+
+                <td th:text="${acc.balance}"></td>
+
+                <td>
+
+                    <a th:href="@{'/account/view/'+${acc.accountNumber}}">
+
+                        <button>
+
+                            View
+
+                        </button>
+
+                    </a>
+
+                </td>
+
+            </tr>
+
+        </table>
+
+    </div>
+
+    <div class="right">
+
+        <div class="action">
+
+            <a th:href="@{/account/create}">
+
+                <button>
+
+                    Account Creation
+
+                </button>
+
+            </a>
+
+        </div>
+        <div class="action">
+
+            <a th:href="@{/card/create}">
+
+                <button>
+
+                    Card Creation
+
+                </button>
+
+            </a>
+
+        </div>
+
+    </div>
+
+</div>
+
+</body>
+
+</html>

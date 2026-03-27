@@ -1,0 +1,142 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+
+<head>
+
+    <title>Create Card</title>
+
+    <style>
+        body{
+        font-family:Arial,sans-serif;
+        display:flex;
+        justify-content:center;
+        align-items:center;
+        height:100vh;
+        margin:0;
+        background:#eef4ff;
+        color:#0b2e66;
+        }
+
+        .box{
+        background:#ffffff;
+        border:1px solid #c6d9ff;
+        padding:32px;
+        width:440px;
+        text-align:center;
+        border-radius:0;
+        }
+
+        h2{
+        margin-top:0;
+        color:#0b3d91;
+        }
+
+        label{
+        color:#0b2e66;
+        font-weight:600;
+        }
+
+        input[type="text"]{
+        width:90%;
+        padding:10px;
+        border:1px solid #9cc1ff;
+        border-radius:0;
+        outline:none;
+        color:#0b2e66;
+        background:#ffffff;
+        }
+
+        input[type="text"]:focus{
+        border-color:#0d6efd;
+        }
+
+        button{
+        padding:10px 22px;
+        margin-top:12px;
+        border:none;
+        border-radius:0;
+        background:#0d6efd;
+        color:#ffffff;
+        font-weight:600;
+        cursor:pointer;
+        }
+
+        a{
+        color:#0d6efd;
+        text-decoration:none;
+        font-weight:600;
+        }
+
+        a:hover{
+        text-decoration:underline;
+        }
+    </style>
+
+</head>
+
+<body>
+
+<div class="box">
+    <p th:if="${error}"
+       style="color:red;">
+
+        <span th:text="${error}"></span>
+
+    </p>
+    <h2>Create Card</h2>
+
+    <form th:action="@{/card/create}"
+          method="post">
+
+        <label>
+
+            <input type="radio"
+                   name="cardType"
+                   value="DEBIT"
+                   required>
+
+            Debit Card
+
+        </label>
+
+        <br><br>
+
+        <label>
+
+            <input type="radio"
+                   name="cardType"
+                   value="CREDIT"
+                   required>
+
+            Credit Card
+
+        </label>
+
+        <br><br>
+
+        <input type="text"
+               name="accountNumber"
+               placeholder="Enter Account Number"
+               required>
+
+        <br>
+
+        <button type="submit">
+
+            Create Card
+
+        </button>
+
+    </form>
+
+    <br>
+
+    <a th:href="@{/dashboard}">
+        Back to Dashboard
+    </a>
+
+</div>
+
+</body>
+
+</html>
